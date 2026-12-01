@@ -225,6 +225,10 @@ Qwen2.5-1.5B Q4_0, CPU, 50-token prompt, 8 generated tokens, two runs:
 Repeated-prefix TTFT fell by 86% with byte-identical output. This is a
 single-model CPU validation; it does not prove GPU KV reuse.
 
+A real-model correctness test (`prefix_reuse_matches_fresh_generation`, ignored
+by default) generates a second prompt that only shares a partial prefix and
+compares its greedy ids against a fresh service; it passed on Qwen2.5-1.5B.
+
 The speculative path shares the same prefix logic and trims both target and
 draft KV. Qwen2.5-7B + 1.5B draft, K4, 8 tokens, CPU: second-run TTFT 932.5 ms
 without reuse and **389.9 ms** with reuse (18 prompt tokens reused), generation
@@ -362,6 +366,26 @@ that tier at useful speed. If the owner still wants a tier measurement:
 No mount, write, format, copy, or cache drop was performed. The 990 PRO
 (`nvme0n1p1`) is also unmounted; using it would require explicit authorization
 and a destination/cleanup plan.
+
+## 11.5 Tests and validation
+
+| Target | Result |
+|---|---|
+| RAMforge `cargo test --workspace` | **748 passed, 0 failed, 51 ignored** |
+| forgeCORE `cargo test --workspace` | **427 passed, 0 failed, 23 ignored** |
+| RAMforge Clippy (`ramforge-runtime`, `ramforge-cli`, all targets) | clean |
+| forgeCORE Clippy (`forge-core`, all targets) | one pre-existing loop-index warning in context code, not introduced here |
+| Release build | `ramforge` release binary built and used for all reported benchmarks |
+| Real-model prefix correctness | ignored test run manually on Qwen2.5-1.5B; partial-prefix ids matched fresh generation |
+| Native integrity | pin unchanged; 12 files; +2449/−2; SHA-256 match |
+
+Ignored tests are the existing real-model/cgroup/native suites that require
+`FORGE_TEST_MODEL`, delegated cgroups, or unavailable GPU runtimes. None were
+weakened or converted into synthetic successes.
+
+Campaign code heads at report time: RAMforge `a364f38`, forgeCORE `fe272f5`,
+root workspace at the following synchronization commit. Final heads and push
+status are reported in the session summary and can be checked with `git log`.
 
 ## 12. Limitations and next steps
 
