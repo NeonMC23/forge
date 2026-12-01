@@ -36,6 +36,17 @@ prefix reuse and 2.5–2.8x 32B out-of-core generation with fixed K8, with a
 documented negative result for speculation on a memory-resident 7B target. See
 [RAMforge/docs/handoff/HARDWARE_ORCHESTRATION_2026-12-01.md](RAMforge/docs/handoff/HARDWARE_ORCHESTRATION_2026-12-01.md).
 
+## GPU execution milestone (2026-12-01)
+
+Real Vulkan and CUDA execution is now validated without modifying the pinned
+native source. Vulkan exposes both the Intel UHD iGPU and the RTX 3050; CUDA
+provides the fastest NVIDIA-only path. Qwen2.5-1.5B full offload reached
+142 tok/s (CUDA) and 132 tok/s (Vulkan) versus 28.8 tok/s CPU; 7B reached
+18.4–18.6 tok/s with 24 layers versus 5.6 tok/s CPU. A genuine Intel+NVIDIA
+layer split works and is verified by per-layer readback, but is slower than
+NVIDIA-only, so unweighted splits are now labelled capacity-only. See
+[RAMforge/docs/handoff/GPU_HETEROGENEOUS_RUNTIME_2026-12-01.md](RAMforge/docs/handoff/GPU_HETEROGENEOUS_RUNTIME_2026-12-01.md).
+
 ## Native baseline
 
 - llama.cpp/ggml `v0.5.0`
