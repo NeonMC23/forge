@@ -21,6 +21,21 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Latest milestone (2026-12-01)
+
+RAMforge gained OS-level GPU and block-device inventory, sampled CPU/GPU/storage
+telemetry with explicit unknown states, tier-aware residency planning, multi-GPU
+option forwarding plus proportional planning, an advisory non-executable expert
+residency policy, opt-in KV prefix reuse, and measured-cost adaptive speculative
+K. The native pin and its 12 protected patch files are unchanged.
+
+Hardware evidence on the current CachyOS host: Intel UHD iGPU and NVIDIA RTX
+3050 are both detected, but neither is executable by the current build (no CUDA
+runtime, no Vulkan backend). CPU validation includes 86% TTFT reduction from KV
+prefix reuse and 2.5–2.8x 32B out-of-core generation with fixed K8, with a
+documented negative result for speculation on a memory-resident 7B target. See
+[RAMforge/docs/handoff/HARDWARE_ORCHESTRATION_2026-12-01.md](RAMforge/docs/handoff/HARDWARE_ORCHESTRATION_2026-12-01.md).
+
 ## Native baseline
 
 - llama.cpp/ggml `v0.5.0`
