@@ -21,6 +21,22 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Live-runtime milestone (2026-12-10)
+
+R10.14 made the promoted configuration govern the live continuous scheduler: a
+versioned runtime config is loaded per execution, overrides policy/active/
+batch/prefill limits, is attributed to the execution report, and remains
+immutable in flight while a newer version is applied for subsequent runs.
+Operation-registry snapshots now retain multiple generations with previous-
+generation fallback, and predictive stage-cost intervals have measured
+chronological coverage (84.21% on 38 records) rather than dispersion claims
+alone.
+
+Evidence: [RAMforge R10.14 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_14_LIVE_RUNTIME_2026-12-10.md).
+Shared native streaming/cancellation remains blocked; `forgeCORE` was reassessed
+and left unchanged. Mid-session configuration mutation and multi-hour soak are
+not claimed.
+
 ## Runtime consolidation milestone (2026-12-10)
 
 RAMforge R10.10–R10.13 consolidated the adaptive runtime: multi-generation
