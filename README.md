@@ -21,6 +21,21 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Runtime-maturation milestone (2026-12-11)
+
+R10.15 tightened runtime identity and autonomy boundaries: every continuous
+request now carries its configuration version, identity and policy version; a
+conservative mutability inventory rejects all mid-session live transitions until
+a safe session-transition contract exists; and a bounded feedback loop applies
+evidence, quality, latency, cooldown and rollback-budget gates before optional
+transactional adaptation. Registry snapshots gained six real child-process fault
+windows, and per-request attribution was validated during an in-flight config
+change.
+
+Evidence: [RAMforge R10.15 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_15_MATURATION_2026-12-11.md).
+Live mid-session mutation, automatic candidate generation, refreshed calibration
+and a two-hour soak remain incomplete; `forgeCORE` required no change.
+
 ## Live-runtime milestone (2026-12-10)
 
 R10.14 made the promoted configuration govern the live continuous scheduler: a
