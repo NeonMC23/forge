@@ -21,6 +21,28 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Runtime consolidation milestone (2026-12-10)
+
+RAMforge R10.10–R10.13 consolidated the adaptive runtime: multi-generation
+snapshot persistence, output provenance, weighted prefill/decode scheduling,
+crash-injected journal/manifest/compaction/lock transitions, measured stage
+costs with robust median/MAD dispersion, atomic multi-parameter adaptation with
+effective readback and verified rollback, a compacted operation-registry
+snapshot with journal-tail replay, and durable streaming operation records.
+
+The three repositories remain independent and are delivered separately:
+`RAMforge` carries runtime/CLI/tests/docs; `forgeCORE` exposes safe
+staging/batching primitives and remains unchanged in this milestone because no
+verified shared asynchronous streaming or cancellation primitive was available
+to add safely; this root repository carries the cross-project integration note.
+The native pin `7fe450e19305b828c199d602c23a8337aaa1f03b` and its protected
+patches are unchanged.
+
+Evidence: [RAMforge R10.13 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_13_INTEGRATION_2026-12-10.md).
+Known limits: shared native streaming remains blocked, cost uncertainty is
+dispersion-based rather than calibrated, and the longest soak is 43 s, not
+multi-hour.
+
 ## Latest milestone (2026-12-01)
 
 RAMforge gained OS-level GPU and block-device inventory, sampled CPU/GPU/storage
