@@ -21,6 +21,19 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Session-replacement continuation (2026-12-11)
+
+R10.17-C2 implemented real supervisor-driven session replacement: admission
+pause, old-workload drain, configuration commit, new session identity, admission
+resume and an after-pause crash with authorized recovery. It also added
+closed-loop optimization that applies a candidate, runs a real verification
+session, evaluates it and automatically promotes or rolls back (real +2537 bps
+promotion and a rejection+rollback). The mandatory two-hour continuous soak was
+still not achieved; the 29.2-minute R10.14 campaign remains longest.
+
+Evidence: [RAMforge R10.17-C2 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_17C2_CONTINUATION_2026-12-11.md).
+`forgeCORE` required no change.
+
 ## Operational-maturation milestone (2026-12-11)
 
 R10.17 added a drain-boundary admission pause to continuous sessions (active work
