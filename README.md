@@ -21,6 +21,20 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Operational-maturation milestone (2026-12-11)
+
+R10.17 added a drain-boundary admission pause to continuous sessions (active work
+finishes, pending arrivals are rejected explicitly, reservations/sequences
+reconcile to zero) and a unified runtime-status command spanning supervisor
+state/health, active configuration, journal health, operation-registry
+generation/problems and feedback state. It also revalidated the R10.16 transition
+plans, automatic candidate generation and config/operation reconciliation.
+
+Evidence: [RAMforge R10.17 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_17_OPERATIONAL_2026-12-11.md).
+Supervisor-driven drain/restart, automatic post-apply promotion, refreshed
+calibration and the mandatory two-hour soak remain incomplete; `forgeCORE`
+required no change.
+
 ## Runtime-completion milestone (2026-12-11)
 
 R10.16 added a typed session-transition contract (new-session adoption,
