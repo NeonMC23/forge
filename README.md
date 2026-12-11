@@ -21,6 +21,20 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Autonomous-optimization continuation (2026-12-11)
+
+R10.17-C3 chained automatic candidate generation directly into the closed-loop:
+one command generated and GEP-arbitrated candidates, applied one, ran a real
+verification session, and automatically promoted it (202.88 → 256.53 tok/s,
++2644 bps, config v10). It also completed a seven-phase session-transition fault
+matrix (before-pause through after-resume), with every continuation recovering
+both old and new workloads under the target configuration. The mandatory
+7,200-second continuous soak was attempted but stopped after 325 seconds due the
+campaign execution window; it remains incomplete.
+
+Evidence: [RAMforge R10.17-C3 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_17C3_COMPLETION_2026-12-11.md).
+`forgeCORE` required no change.
+
 ## Session-replacement continuation (2026-12-11)
 
 R10.17-C2 implemented real supervisor-driven session replacement: admission
