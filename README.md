@@ -21,6 +21,18 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Independent soak harness (2026-12-11)
+
+R10.17-C4 added an independently managed soak experiment CLI (`ramforge soak`)
+with a durable manifest, ownership lock, PID verification, detached checkpoint
+monitor and start/status/stop/verify lifecycle. A smoke experiment validated
+duplicate-start rejection, status and clean stop; a reusable 256-request workload
+is committed. The actual 7,200-second run has not been executed, so R10-E-33
+remains incomplete and no two-hour claim is made.
+
+Evidence: [RAMforge R10.17-C4 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_17C4_FINAL_2026-12-11.md).
+`forgeCORE` required no change.
+
 ## Autonomous-optimization continuation (2026-12-11)
 
 R10.17-C3 chained automatic candidate generation directly into the closed-loop:
