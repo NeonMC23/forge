@@ -21,6 +21,19 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Soak hardening and closure attempt (2026-12-11)
+
+R10.17-C5 hardened the independent soak harness with command-line process
+ownership, identity-mismatch detection, monitor PID lifecycle, checkpoint
+sequence/CPU, and safe stop. It added a combined config/registry recovery test,
+extended runtime-status with session/workload/operation state (explicit nulls for
+unavailable live request/KV/GPU metrics), and produced a new 22-record
+chronological calibration set (86.36% coverage, 8.77% MAPE). The mandatory
+7,200-second soak remains unexecuted; no two-hour claim is made.
+
+Evidence: [RAMforge R10.17-C5 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_17C5_FINAL_2026-12-11.md).
+`forgeCORE` required no change.
+
 ## Independent soak harness (2026-12-11)
 
 R10.17-C4 added an independently managed soak experiment CLI (`ramforge soak`)
