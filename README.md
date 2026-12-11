@@ -21,6 +21,19 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Runtime-completion milestone (2026-12-11)
+
+R10.16 added a typed session-transition contract (new-session adoption,
+drain-then-restart, migration and resource-overlap rejection), bounded automatic
+candidate generation with failure/cooldown memory and real application, and
+cross-subsystem reconciliation between the configuration store and durable
+operation registry. A real config-write-without-operation crash window is
+detected and repaired with durable reconciliation operations.
+
+Evidence: [RAMforge R10.16 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_16_COMPLETION_2026-12-11.md).
+Running-session drain orchestration, automatic post-apply evaluation, refreshed
+calibration and a two-hour soak remain incomplete; `forgeCORE` required no change.
+
 ## Runtime-maturation milestone (2026-12-11)
 
 R10.15 tightened runtime identity and autonomy boundaries: every continuous
