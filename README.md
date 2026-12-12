@@ -21,6 +21,19 @@ Nested `.git/`, native source/build trees, models, caches, and build outputs
 are excluded from this snapshot. See [WORKFLOW.md](WORKFLOW.md) for the local
 engineering and publication policy.
 
+## Overnight soak handoff (2026-12-12)
+
+R10.17-C6 added a committed overnight workflow, `scripts/run_overnight_soak.sh`,
+over the existing Rust soak harness: detached setsid workload and monitor,
+command-line process ownership, identity-mismatch detection, list/status/resume/
+stop/verify/report, and a self-contained artifact directory. Smoke tests covered
+detachment, duplicate rejection, monitor resume without workload restart, safe
+stop, and rejection of a short run. The actual 7,200-second experiment is left
+for the user to launch; R10-E-33 remains incomplete.
+
+Evidence: [RAMforge R10.17-C6 handoff](https://github.com/NeonMC23/RAMforge/blob/main/docs/handoff/R10_17C6_OVERNIGHT_2026-12-12.md).
+`forgeCORE` required no change.
+
 ## Soak hardening and closure attempt (2026-12-11)
 
 R10.17-C5 hardened the independent soak harness with command-line process
